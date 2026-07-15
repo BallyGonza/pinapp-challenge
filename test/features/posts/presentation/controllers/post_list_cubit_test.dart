@@ -83,6 +83,40 @@ void main() {
     );
 
     blocTest<PostListCubit, PostListState>(
+      'loadPosts emits loading then failure on ServerException',
+      build: buildCubit,
+      act: (cubit) async {
+        when(getPosts.call).thenThrow(
+          const ServerException(message: 'Server down'),
+        );
+        await cubit.loadPosts();
+      },
+      expect: () => [
+        const PostListState(status: PostListStatus.loading),
+        const PostListState(
+          status: PostListStatus.failure,
+          errorMessage: 'Server down',
+        ),
+      ],
+    );
+
+    blocTest<PostListCubit, PostListState>(
+      'loadPosts emits loading then failure on ParseException',
+      build: buildCubit,
+      act: (cubit) async {
+        when(getPosts.call).thenThrow(const ParseException('Bad data'));
+        await cubit.loadPosts();
+      },
+      expect: () => [
+        const PostListState(status: PostListStatus.loading),
+        const PostListState(
+          status: PostListStatus.failure,
+          errorMessage: 'Bad data',
+        ),
+      ],
+    );
+
+    blocTest<PostListCubit, PostListState>(
       'search filters list correctly',
       build: buildCubit,
       seed: () => const PostListState(
