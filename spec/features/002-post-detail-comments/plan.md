@@ -299,7 +299,7 @@ class PostDetailPage extends StatelessWidget {
 
 - Register a `MethodChannel` named `com.pinapp.pinapp_challenge/comments` in `configureFlutterEngine`.
 - On method `getComments`, read `postId` from `call.arguments`, launch a coroutine (`Dispatchers.IO`) that:
-  1. Opens `HttpURLConnection` to `https://jsonplaceholder.typicode.com/posts/$postId/comments`
+  1. Opens `HttpURLConnection` to `https://jsonplaceholder.typicode.com/comments?postId=$postId`
   2. Reads the response body, parses with `org.json.JSONArray` (built into the Android SDK — no new Gradle dependency)
   3. Converts to a `List<Map<String, Any>>` and calls `result.success(list)` on the main thread
   4. On `IOException`/timeout → `result.error("NETWORK_ERROR", ...)`; on non-2xx HTTP code → `result.error("SERVER_ERROR", ...)`; on `JSONException` → `result.error("PARSE_ERROR", ...)`
@@ -308,7 +308,7 @@ class PostDetailPage extends StatelessWidget {
 
 - Register the same-named `FlutterMethodChannel` in `application(_:didFinishLaunchingWithOptions:)`.
 - On method `getComments`, read `postId` from `call.arguments as? [String: Any]`, use `URLSession.shared.dataTask` to:
-  1. Fetch `https://jsonplaceholder.typicode.com/posts/\(postId)/comments`
+  1. Fetch `https://jsonplaceholder.typicode.com/comments?postId=\(postId)`
   2. Parse with `JSONSerialization.jsonObject(with:)` into `[[String: Any]]`
   3. Call `result(array)` on the main thread
   4. On transport error → `result(FlutterError(code: "NETWORK_ERROR", ...))`; on non-2xx → `"SERVER_ERROR"`; on JSON error → `"PARSE_ERROR"`

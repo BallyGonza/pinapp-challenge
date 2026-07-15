@@ -44,7 +44,7 @@ class MainActivity : FlutterActivity() {
         Thread {
             var connection: HttpURLConnection? = null
             try {
-                val url = URL("$COMMENTS_BASE_URL/posts/$postId/comments")
+                val url = URL("$COMMENTS_BASE_URL/comments?postId=$postId")
                 connection = (url.openConnection() as HttpURLConnection).apply {
                     requestMethod = "GET"
                     connectTimeout = 10_000

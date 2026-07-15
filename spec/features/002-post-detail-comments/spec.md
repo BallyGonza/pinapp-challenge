@@ -31,7 +31,7 @@ As a user, I want to tap a post from the list to see its full content, toggle it
 - `Comment` domain entity: `id`, `postId`, `name`, `email`, `body`
 - `CommentsRepository` contract + `GetComments` usecase
 - A `MethodChannel`-backed datasource (`CommentsNativeDatasourceImpl`) that invokes native code
-- **Android (Kotlin):** `MainActivity.kt` handles the channel call, performs the HTTP GET to `https://jsonplaceholder.typicode.com/posts/{postId}/comments` using platform APIs (no third-party native libraries), and returns parsed data (or a structured error) across the channel
+- **Android (Kotlin):** `MainActivity.kt` handles the channel call, performs the HTTP GET to `https://jsonplaceholder.typicode.com/comments?postId={postId}` using platform APIs (no third-party native libraries), and returns parsed data (or a structured error) across the channel
 - **iOS (Swift):** `AppDelegate.swift` does the equivalent using `URLSession`
 - `CommentsCubit` + `CommentsState` managing loading/success/failure/empty states, scoped per `postId`
 - A `CommentsSection` widget replacing what would otherwise be a static placeholder — renders the real list, loading spinner, or error+retry

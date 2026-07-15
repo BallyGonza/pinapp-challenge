@@ -50,7 +50,7 @@ private let commentsBaseUrl = "https://jsonplaceholder.typicode.com"
   }
 
   private func fetchComments(postId: Int, result: @escaping FlutterResult) {
-    guard let url = URL(string: "\(commentsBaseUrl)/posts/\(postId)/comments") else {
+    guard let url = URL(string: "\(commentsBaseUrl)/comments?postId=\(postId)") else {
       result(FlutterError(code: "NETWORK_ERROR", message: "Invalid URL", details: nil))
       return
     }
